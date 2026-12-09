@@ -14,6 +14,7 @@ import * as DocumentPicker from "expo-document-picker";
 import * as FileSystem from "expo-file-system/legacy";
 import { Lock, Download, Upload, KeyRound, Fingerprint } from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { showAlert } from "@/utils/alert";
 import { useVault } from "@/components/VaultContext";
 import { bytesToBase64 } from "@/crypto/key-derivation";
@@ -148,9 +149,12 @@ export default function SettingsScreen() {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Privacy &amp; Settings</Text>
-      <Text style={styles.sub}>Offline Encryption, Backup &amp; Vault Controls</Text>
+    <View style={styles.container}>
+      <ScreenHeader
+        title="Privacy & Settings"
+        subtitle="Offline Encryption, Backup & Vault Controls"
+      />
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
 
       {/* Privacy Toggles */}
       <View style={styles.card}>
@@ -265,15 +269,14 @@ export default function SettingsScreen() {
         <Lock size={16} color={COLORS.danger} />
         <Text style={styles.lockNowText}>Lock Vault Immediately</Text>
       </TouchableOpacity>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bgPrimary },
-  content: { padding: 20, paddingTop: 54, paddingBottom: 40 },
-  title: { fontSize: 26, fontWeight: "800", color: COLORS.textPrimary },
-  sub: { fontSize: 12, color: COLORS.textSecondary, marginTop: 4, marginBottom: 18 },
+  content: { padding: 20, paddingTop: 16, paddingBottom: 40 },
   card: {
     backgroundColor: COLORS.bgSecondary,
     borderRadius: 18,

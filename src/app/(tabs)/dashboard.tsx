@@ -20,6 +20,7 @@ import {
   Lock,
 } from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { useVault } from "@/components/VaultContext";
 import { analyzeVaultSecurityHealth } from "@/features/security/password-tools";
 
@@ -44,18 +45,19 @@ export default function DashboardScreen() {
     : items.slice(0, 5);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Top Bar */}
-      <View style={styles.topRow}>
-        <View>
-          <Text style={styles.brand}>SecretBox</Text>
-          <Text style={styles.status}>● Protected · AES-256-GCM Offline</Text>
-        </View>
-        <TouchableOpacity style={styles.lockBtn} onPress={lockVault}>
-          <Lock size={15} color={COLORS.textPrimary} />
-          <Text style={styles.lockText}>Lock</Text>
-        </TouchableOpacity>
-      </View>
+    <View style={styles.container}>
+      <ScreenHeader
+        title="SecretBox"
+        subtitle="● Protected · AES-256-GCM Offline"
+        subtitleColor={COLORS.accentGreen}
+        right={
+          <TouchableOpacity style={styles.lockBtn} onPress={lockVault}>
+            <Lock size={15} color={COLORS.textPrimary} />
+            <Text style={styles.lockText}>Lock</Text>
+          </TouchableOpacity>
+        }
+      />
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
 
       {/* Search */}
       <View style={styles.searchBox}>
@@ -160,16 +162,14 @@ export default function DashboardScreen() {
           </TouchableOpacity>
         ))
       )}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bgPrimary },
-  content: { padding: 20, paddingTop: 54, paddingBottom: 40 },
-  topRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 18 },
-  brand: { fontSize: 26, fontWeight: "800", color: COLORS.textPrimary },
-  status: { fontSize: 11, color: COLORS.accentGreen, fontWeight: "600", marginTop: 2 },
+  content: { padding: 20, paddingTop: 16, paddingBottom: 40 },
   lockBtn: {
     flexDirection: "row",
     alignItems: "center",

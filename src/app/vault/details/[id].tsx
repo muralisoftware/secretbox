@@ -8,8 +8,9 @@ import {
   StyleSheet,
 } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
-import { ArrowLeft, Eye, EyeOff, Copy, Trash2, Lock } from "lucide-react-native";
+import { Eye, EyeOff, Copy, Trash2, Lock } from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { showAlert } from "@/utils/alert";
 import { useVault } from "@/components/VaultContext";
 
@@ -49,25 +50,28 @@ export default function VaultDetailScreen() {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.topRow}>
-        <TouchableOpacity style={styles.backRow} onPress={() => router.back()}>
-          <ArrowLeft size={18} color={COLORS.accentGreen} />
-          <Text style={styles.backText}>Back</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={handleDelete}>
-          <Trash2 size={18} color={COLORS.danger} />
-        </TouchableOpacity>
-      </View>
+    <View style={styles.container}>
+      <ScreenHeader
+        title={p.title || "Record Details"}
+        subtitle={item.itemType.toUpperCase()}
+        subtitleColor={COLORS.accentGreen}
+        showBack
+        right={
+          <TouchableOpacity
+            onPress={handleDelete}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
+            <Trash2 size={20} color={COLORS.danger} />
+          </TouchableOpacity>
+        }
+      />
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
 
       {clipboardNotice && (
         <View style={styles.clipBanner}>
           <Text style={styles.clipText}>{clipboardNotice}</Text>
         </View>
       )}
-
-      <Text style={styles.typeTag}>{item.itemType.toUpperCase()}</Text>
-      <Text style={styles.title}>{p.title}</Text>
 
       {needsNotePin ? (
         <View style={styles.card}>
@@ -131,16 +135,14 @@ export default function VaultDetailScreen() {
           })}
         </View>
       )}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bgPrimary },
-  content: { padding: 20, paddingTop: 54, paddingBottom: 40 },
-  topRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 14 },
-  backRow: { flexDirection: "row", alignItems: "center", gap: 6 },
-  backText: { color: COLORS.accentGreen, fontSize: 13, fontWeight: "700" },
+  content: { padding: 20, paddingTop: 16, paddingBottom: 40 },
   clipBanner: {
     backgroundColor: COLORS.accentGreenDim,
     borderRadius: 12,

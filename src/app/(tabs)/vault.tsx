@@ -9,6 +9,7 @@ import {
 import { router } from "expo-router";
 import { Plus, Copy, FileText } from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { useVault } from "@/components/VaultContext";
 import { VaultItemType } from "@/types/vault";
 
@@ -31,24 +32,27 @@ export default function VaultScreen() {
       : items.filter((i) => i.itemType === activeFilter);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <View style={styles.headerRow}>
-        <Text style={styles.title}>Encrypted Vault</Text>
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <TouchableOpacity
-            style={styles.docBtn}
-            onPress={() => router.push("/documents/add")}
-          >
-            <FileText size={16} color={COLORS.accentGreen} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.addBtn}
-            onPress={() => router.push("/vault/add")}
-          >
-            <Plus size={18} color={COLORS.bgPrimary} />
-          </TouchableOpacity>
-        </View>
-      </View>
+    <View style={styles.container}>
+      <ScreenHeader
+        title="Encrypted Vault"
+        right={
+          <>
+            <TouchableOpacity
+              style={styles.docBtn}
+              onPress={() => router.push("/documents/add")}
+            >
+              <FileText size={16} color={COLORS.accentGreen} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.addBtn}
+              onPress={() => router.push("/vault/add")}
+            >
+              <Plus size={18} color={COLORS.bgPrimary} />
+            </TouchableOpacity>
+          </>
+        }
+      />
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
 
       {clipboardNotice && (
         <View style={styles.clipBanner}>
@@ -114,15 +118,14 @@ export default function VaultScreen() {
           );
         })
       )}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bgPrimary },
-  content: { padding: 20, paddingTop: 54, paddingBottom: 40 },
-  headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
-  title: { fontSize: 26, fontWeight: "800", color: COLORS.textPrimary },
+  content: { padding: 20, paddingTop: 16, paddingBottom: 40 },
   addBtn: {
     width: 38,
     height: 38,

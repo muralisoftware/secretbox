@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { RefreshCw, Copy, ShieldAlert, CheckCircle2 } from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { useVault } from "@/components/VaultContext";
 import {
   generateRandomPassword,
@@ -55,9 +56,12 @@ export default function SecurityToolsScreen() {
   const health = analyzeVaultSecurityHealth(items);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Security Center</Text>
-      <Text style={styles.sub}>100% Local Audit · Password &amp; PIN Generators</Text>
+    <View style={styles.container}>
+      <ScreenHeader
+        title="Security Center"
+        subtitle="100% Local Audit · Password & PIN Generators"
+      />
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
 
       {clipboardNotice && (
         <View style={styles.clipBanner}>
@@ -103,8 +107,10 @@ export default function SecurityToolsScreen() {
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Random 6-Digit PIN Generator</Text>
         <View style={styles.pinRow}>
-          <Text style={styles.pinText}>{generatedPin}</Text>
-          <View style={{ flexDirection: "row", gap: 8 }}>
+          <Text style={styles.pinText} selectable>
+            {generatedPin}
+          </Text>
+          <View style={styles.pinActions}>
             <TouchableOpacity
               style={styles.actionBtn}
               onPress={() => setGeneratedPin(generateRandomPin(6))}
@@ -112,10 +118,11 @@ export default function SecurityToolsScreen() {
               <RefreshCw size={15} color={COLORS.textPrimary} />
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.copyBtn}
+              style={styles.pinCopyBtn}
               onPress={() => copyWithAutoClear(generatedPin, "PIN")}
             >
               <Copy size={15} color={COLORS.bgPrimary} />
+              <Text style={styles.copyText}>Copy</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -165,15 +172,14 @@ export default function SecurityToolsScreen() {
           </View>
         ))}
       </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bgPrimary },
-  content: { padding: 20, paddingTop: 54, paddingBottom: 40 },
-  title: { fontSize: 26, fontWeight: "800", color: COLORS.textPrimary },
-  sub: { fontSize: 12, color: COLORS.textSecondary, marginTop: 4, marginBottom: 18 },
+  content: { padding: 20, paddingTop: 16, paddingBottom: 40 },
   clipBanner: {
     backgroundColor: COLORS.accentGreenDim,
     borderRadius: 12,
@@ -201,7 +207,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   outputText: { color: COLORS.accentGreen, fontSize: 15, fontWeight: "700", fontFamily: "monospace" },
-  row: { flexDirection: "row", alignItems: "center", gap: 8 },
+  row: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
   lenBtn: {
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -232,8 +238,36 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.accentGreen,
   },
   copyText: { color: COLORS.bgPrimary, fontSize: 12, fontWeight: "800" },
-  pinRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  pinText: { color: COLORS.accentGreen, fontSize: 22, fontWeight: "800", letterSpacing: 4 },
+  pinRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: 12,
+  },
+  pinText: {
+    color: COLORS.accentGreen,
+    fontSize: 22,
+    fontWeight: "800",
+    letterSpacing: 4,
+    flexShrink: 1,
+  },
+  pinActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    flexShrink: 0,
+  },
+  pinCopyBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 9,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    backgroundColor: COLORS.accentGreen,
+  },
   input: {
     backgroundColor: COLORS.bgPrimary,
     borderRadius: 12,

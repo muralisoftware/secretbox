@@ -9,8 +9,9 @@ import {
   StyleSheet,
 } from "react-native";
 import { router } from "expo-router";
-import { ArrowLeft, RefreshCw } from "lucide-react-native";
+import { RefreshCw } from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { showAlert } from "@/utils/alert";
 import { useVault } from "@/components/VaultContext";
 import { VaultItemType } from "@/types/vault";
@@ -115,13 +116,9 @@ export default function AddVaultItemScreen() {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <TouchableOpacity style={styles.backRow} onPress={() => router.back()}>
-        <ArrowLeft size={18} color={COLORS.accentGreen} />
-        <Text style={styles.backText}>Back</Text>
-      </TouchableOpacity>
-
-      <Text style={styles.title}>New Encrypted Record</Text>
+    <View style={styles.container}>
+      <ScreenHeader title="New Encrypted Record" showBack />
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 14 }}>
         {TYPES.map((t) => (
@@ -359,16 +356,14 @@ export default function AddVaultItemScreen() {
           <Text style={styles.btnText}>Encrypt &amp; Save Locally</Text>
         </TouchableOpacity>
       </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bgPrimary },
-  content: { padding: 20, paddingTop: 54, paddingBottom: 40 },
-  backRow: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 12 },
-  backText: { color: COLORS.accentGreen, fontSize: 13, fontWeight: "700" },
-  title: { fontSize: 26, fontWeight: "800", color: COLORS.textPrimary },
+  content: { padding: 20, paddingTop: 12, paddingBottom: 40 },
   pill: {
     paddingHorizontal: 14,
     paddingVertical: 8,

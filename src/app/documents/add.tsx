@@ -10,8 +10,9 @@ import {
 import { router } from "expo-router";
 import * as DocumentPicker from "expo-document-picker";
 import * as ImagePicker from "expo-image-picker";
-import { ArrowLeft, FileUp, ImagePlus, CheckCircle2 } from "lucide-react-native";
+import { FileUp, ImagePlus, CheckCircle2 } from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { ScreenHeader } from "@/components/ScreenHeader";
 import { showAlert } from "@/utils/alert";
 import { useVault } from "@/components/VaultContext";
 import { saveEncryptedAttachment } from "@/storage/file-storage";
@@ -106,14 +107,13 @@ export default function AddDocumentScreen() {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <TouchableOpacity style={styles.backRow} onPress={() => router.back()}>
-        <ArrowLeft size={18} color={COLORS.accentGreen} />
-        <Text style={styles.backText}>Back</Text>
-      </TouchableOpacity>
-
-      <Text style={styles.title}>Encrypt Personal Document</Text>
-      <Text style={styles.sub}>Files are encrypted with AES-256-GCM before saving locally.</Text>
+    <View style={styles.container}>
+      <ScreenHeader
+        title="Encrypt Personal Document"
+        subtitle="Files are encrypted with AES-256-GCM before saving locally."
+        showBack
+      />
+      <ScrollView style={styles.container} contentContainerStyle={styles.content}>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 14 }}>
         {DOC_CATEGORIES.map((cat) => (
@@ -185,17 +185,14 @@ export default function AddDocumentScreen() {
           </Text>
         </TouchableOpacity>
       </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bgPrimary },
-  content: { padding: 20, paddingTop: 54, paddingBottom: 40 },
-  backRow: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 12 },
-  backText: { color: COLORS.accentGreen, fontSize: 13, fontWeight: "700" },
-  title: { fontSize: 26, fontWeight: "800", color: COLORS.textPrimary },
-  sub: { fontSize: 12, color: COLORS.textSecondary, marginTop: 4 },
+  content: { padding: 20, paddingTop: 12, paddingBottom: 40 },
   pill: {
     paddingHorizontal: 14,
     paddingVertical: 8,
