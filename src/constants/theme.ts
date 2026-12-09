@@ -1,0 +1,15 @@
+export const COLORS = {
+  bgPrimary: "#101827",
+  bgSecondary: "#1C2A3B",
+  bgCard: "#162233",
+  border: "#26384F",
+  accentGreen: "#54D6A0",
+  accentGreenDim: "rgba(84, 214, 160, 0.14)",
+  textPrimary: "#FFFFFF",
+  textSecondary: "#AAB9CE",
+  textMuted: "#6F829D",
+  warning: "#F5B942",
+  warningDim: "rgba(245, 185, 66, 0.15)",
+  danger: "#F06464",
+  dangerDim: "rgba(240, 100, 100, 0.15)",
+} as const;
