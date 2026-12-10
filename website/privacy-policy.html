@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SecretBox</title>
+  <meta name="description" content="Google Play Store Privacy Policy for SecretBox (com.secretbox.vault), a 100% offline personal security vault." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon.png" alt="SecretBox Logo" />
+        <span>SecretBox</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy-policy.html" class="active">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container legal-main">
+    <div class="legal-header">
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">App: SecretBox (com.secretbox.vault) · Developer: Murali Software · Effective Date: December 10, 2026</p>
+    </div>
+
+    <div class="legal-banner">
+      Google Play Data Safety: SecretBox collects 0 bytes of personal data and shares nothing with third parties.
+    </div>
+
+    <section class="legal-card">
+      <h2>1. Overview &amp; Zero-Data-Collection Commitment</h2>
+      <p>
+        SecretBox (package: <code>com.secretbox.vault</code>) is a 100% offline personal security vault developed by Murali Software.
+        SecretBox does not collect, transmit, sell, or share any personal data, vault records, usage analytics, crash reports,
+        or device identifiers. All operations occur strictly on your device.
+      </p>
+    </section>
+
+    <section class="legal-card">
+      <h2>2. Local Encryption &amp; Storage</h2>
+      <p>
+        Your passwords, notes, card references, emergency contacts, and attached documents are encrypted locally on your device
+        using AES-256-GCM authenticated encryption before being written to storage. Your encryption key is derived from your
+        Master Password using PBKDF2-HMAC-SHA256 (100,000 iterations) with a random 128-bit salt. Your Master Password is never stored in plain text.
+      </p>
+    </section>
+
+    <section class="legal-card">
+      <h2>3. Device Permissions &amp; Why They Are Used</h2>
+      <ul>
+        <li><strong>Biometric / Fingerprint (USE_BIOMETRIC, USE_FINGERPRINT):</strong> Used only when you opt in to Biometric Unlock. Your vault key is protected by the device Keystore (<code>requireAuthentication: true</code>, <code>WHEN_UNLOCKED_THIS_DEVICE_ONLY</code>) and biometric data never leaves your device.</li>
+        <li><strong>Storage / File &amp; Photo Picker:</strong> Used only when you explicitly choose a document, photo, or <code>.sbvault</code> backup file to encrypt, import, or export.</li>
+        <li><strong>Screen Protection:</strong> On Android, SecretBox enables <code>FLAG_SECURE</code> to block screenshots, screen recording, and Recent Apps previews.</li>
+        <li><strong>Cloud Backup Disabled:</strong> <code>android:allowBackup</code> is set to <code>false</code> so vault databases are excluded from automatic cloud backups.</li>
+      </ul>
+    </section>
+
+    <section class="legal-card">
+      <h2>4. Third-Party Services, Ads &amp; Analytics</h2>
+      <p>
+        SecretBox contains no advertisements, no third-party analytics SDKs, no tracking pixels, and no cloud synchronization servers.
+        Portable <code>.sbvault</code> backups are encrypted locally with your backup password and shared only when you explicitly initiate an export.
+      </p>
+    </section>
+
+    <section class="legal-card">
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Because SecretBox stores all encrypted data exclusively on your device, you have complete control over retention and deletion.
+        Deleting an item permanently removes both the record and any associated encrypted attachment files from local storage.
+        Uninstalling the app removes all local app data.
+      </p>
+    </section>
+
+    <section class="legal-card">
+      <h2>6. Children's Privacy</h2>
+      <p>
+        SecretBox does not knowingly collect personal information from anyone, including children under the age of 13,
+        as the app operates offline without data collection.
+      </p>
+    </section>
+
+    <section class="legal-card">
+      <h2>7. Changes &amp; Contact</h2>
+      <p>
+        We may update this Privacy Policy to reflect app improvements or legal requirements. Updates will be published with a revised effective date.<br /><br />
+        <strong>Developer:</strong> Murali Software<br />
+        <strong>Contact:</strong> <a href="mailto:support@secretbox.app">support@secretbox.app</a><br />
+        <strong>Repository:</strong> <a href="https://github.com/muralisoftware/secretbox" target="_blank" rel="noopener noreferrer">https://github.com/muralisoftware/secretbox</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Murali Software · SecretBox (com.secretbox.vault)</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./terms.html">Terms &amp; Conditions</a>
+        <a href="mailto:support@secretbox.app">support@secretbox.app</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

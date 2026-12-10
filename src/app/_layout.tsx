@@ -22,6 +22,8 @@ export default function RootLayout() {
           <Stack.Screen name="vault/add" />
           <Stack.Screen name="vault/details/[id]" />
           <Stack.Screen name="documents/add" />
+          <Stack.Screen name="legal/privacy-policy" />
+          <Stack.Screen name="legal/terms" />
         </Stack>
       </VaultProvider>
     </SafeAreaProvider>

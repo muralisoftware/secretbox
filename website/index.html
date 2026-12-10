@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecretBox — 100% Offline Personal Security Vault</title>
+  <meta name="description" content="SecretBox is a 100% offline, zero-cloud password and document vault encrypted locally with AES-256-GCM and PBKDF2-HMAC-SHA256." />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon.png" alt="SecretBox Logo" />
+        <span>SecretBox</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#security">Security</a>
+        <a href="#data-safety">Data Safety</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img src="./assets/icon.png" alt="SecretBox App Icon" class="hero-logo" />
+        <div>
+          <span class="badge">100% Offline · Zero Cloud · AES-256-GCM</span>
+        </div>
+        <h1>Your Privacy. Your Device.<br />Your Control.</h1>
+        <p>
+          SecretBox keeps your passwords, private notes, card references, emergency contacts,
+          and personal documents encrypted on your device—with zero servers, zero tracking,
+          and zero internet dependency.
+        </p>
+        <div class="hero-actions">
+          <a href="#security" class="btn-primary">Explore Security Architecture</a>
+          <a href="https://github.com/muralisoftware/secretbox" target="_blank" rel="noopener noreferrer" class="btn-outline">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Everything Protected in One Offline Vault</h2>
+        <p class="section-sub">
+          Designed for everyday privacy without sacrificing speed, usability, or control.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">VAULT RECORDS</span>
+            <h3>Passwords, Cards &amp; Notes</h3>
+            <p>Store login credentials, card/bank references, emergency contacts, and PIN-locked private notes with sensitive values hidden by default.</p>
+          </article>
+          <article class="card">
+            <span class="tag">DOCUMENTS</span>
+            <h3>Encrypted File Attachments</h3>
+            <p>Attach IDs, certificates, or photos—every file is encrypted with AES-256-GCM before being written to local storage and cleaned up on deletion.</p>
+          </article>
+          <article class="card">
+            <span class="tag">SECURITY TOOLS</span>
+            <h3>CSPRNG Generator &amp; Audit</h3>
+            <p>Generate cryptographically random passwords and 6-digit PINs locally, and audit your vault for weak or reused passwords.</p>
+          </article>
+          <article class="card">
+            <span class="tag">PORTABLE BACKUPS</span>
+            <h3>Encrypted .sbvault Exports</h3>
+            <p>Create password-protected, integrity-checked .sbvault backup files to transfer or restore your vault without any cloud account.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="container">
+        <h2 class="section-title">Defense-in-Depth Security Architecture</h2>
+        <p class="section-sub">
+          Built around audited cryptography and strict Android &amp; device-level protections.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>AES-256-GCM + Unique Nonces</h3>
+            <p>Every record, attachment, and backup is encrypted with a fresh 96-bit random nonce so tampering is immediately detected.</p>
+          </article>
+          <article class="card">
+            <h3>PBKDF2-HMAC-SHA256</h3>
+            <p>Derives your 256-bit vault key using 100,000 iterations and a 128-bit random salt. Your Master Password is never stored.</p>
+          </article>
+          <article class="card">
+            <h3>Hardware Biometric Keystore</h3>
+            <p>Optional fingerprint unlock stores the key with <code>requireAuthentication: true</code> and <code>WHEN_UNLOCKED_THIS_DEVICE_ONLY</code>.</p>
+          </article>
+          <article class="card">
+            <h3>FLAG_SECURE &amp; Auto-Lock</h3>
+            <p>Blocks Android screenshots and Recent Apps previews, zeroes in-memory keys on lock, clears clipboard after 30s, and persists brute-force cooldowns.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-safety" class="section">
+      <div class="container">
+        <h2 class="section-title">Google Play Data Safety Summary</h2>
+        <p class="section-sub">
+          Transparent summary of how SecretBox handles your data on Google Play.
+        </p>
+        <div class="safety-box">
+          <div class="safety-item">
+            <strong>No Data Collected</strong>
+            <span>Zero analytics, telemetry, crash trackers, or account identifiers.</span>
+          </div>
+          <div class="safety-item">
+            <strong>No Data Shared</strong>
+            <span>No third-party SDKs, advertisers, or cloud sync servers.</span>
+          </div>
+          <div class="safety-item">
+            <strong>Encrypted On-Device</strong>
+            <span>All vault records and attachments are encrypted locally with AES-256-GCM.</span>
+          </div>
+          <div class="safety-item">
+            <strong>Cloud Backup Disabled</strong>
+            <span><code>android:allowBackup="false"</code> keeps local vault files off cloud backups.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Murali Software · SecretBox (com.secretbox.vault)</span>
+      <div class="footer-links">
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Conditions</a>
+        <a href="mailto:support@secretbox.app">support@secretbox.app</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

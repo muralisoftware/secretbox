@@ -12,8 +12,19 @@ import {
 } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
 import * as FileSystem from "expo-file-system/legacy";
-import { Lock, Download, Upload, KeyRound, Fingerprint } from "lucide-react-native";
+import { router } from "expo-router";
+import {
+  Lock,
+  Download,
+  Upload,
+  KeyRound,
+  Fingerprint,
+  ShieldCheck,
+  FileText,
+  ChevronRight,
+} from "lucide-react-native";
 import { COLORS } from "@/constants/theme";
+import { LEGAL_META } from "@/constants/legal";
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { showAlert } from "@/utils/alert";
 import { useVault } from "@/components/VaultContext";
@@ -265,6 +276,34 @@ export default function SettingsScreen() {
         </View>
       </View>
 
+      {/* Legal & Play Store Compliance */}
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Legal &amp; About</Text>
+        <TouchableOpacity
+          style={styles.legalRow}
+          onPress={() => router.push("/legal/privacy-policy")}
+        >
+          <View style={styles.legalLeft}>
+            <ShieldCheck size={17} color={COLORS.accentGreen} />
+            <Text style={styles.switchLbl}>Privacy Policy</Text>
+          </View>
+          <ChevronRight size={17} color={COLORS.textMuted} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.legalRow}
+          onPress={() => router.push("/legal/terms")}
+        >
+          <View style={styles.legalLeft}>
+            <FileText size={17} color={COLORS.accentGreen} />
+            <Text style={styles.switchLbl}>Terms &amp; Conditions</Text>
+          </View>
+          <ChevronRight size={17} color={COLORS.textMuted} />
+        </TouchableOpacity>
+        <Text style={styles.versionText}>
+          {LEGAL_META.appName} v{LEGAL_META.version} · {LEGAL_META.packageId} · 100% Offline
+        </Text>
+      </View>
+
       <TouchableOpacity style={styles.lockNowBtn} onPress={lockVault}>
         <Lock size={16} color={COLORS.danger} />
         <Text style={styles.lockNowText}>Lock Vault Immediately</Text>
@@ -337,4 +376,23 @@ const styles = StyleSheet.create({
     borderColor: COLORS.danger,
   },
   lockNowText: { color: COLORS.danger, fontSize: 14, fontWeight: "800" },
+  legalRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+  },
+  legalLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  versionText: {
+    color: COLORS.textMuted,
+    fontSize: 11,
+    marginTop: 10,
+    textAlign: "center",
+  },
 });
