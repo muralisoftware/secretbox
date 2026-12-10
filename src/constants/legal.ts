@@ -7,8 +7,7 @@ export const LEGAL_META = {
   appName: "SecretBox",
   packageId: "com.secretbox.vault",
   developer: "Murali Software",
-  contactEmail: "support@secretbox.app",
-  repositoryUrl: "https://github.com/muralisoftware/secretbox",
+  contactEmail: "muralip.software.engineer@gmail.com",
   effectiveDate: "December 10, 2026",
   version: "1.0.0",
 };
@@ -52,8 +51,7 @@ export const PRIVACY_POLICY_SECTIONS: LegalSection[] = [
     body:
       "We may update this Privacy Policy to reflect app improvements or legal requirements. Updates will be published with a revised effective date.\n\n" +
       "Developer: Murali Software\n" +
-      "Contact: support@secretbox.app\n" +
-      "Source: https://github.com/muralisoftware/secretbox",
+      "Contact: muralip.software.engineer@gmail.com",
   },
 ];
 
@@ -93,7 +91,6 @@ export const TERMS_SECTIONS: LegalSection[] = [
     body:
       "We may update these Terms & Conditions from time to time. Continued use of SecretBox after updates constitutes acceptance of the revised terms.\n\n" +
       "Developer: Murali Software\n" +
-      "Contact: support@secretbox.app\n" +
-      "Source: https://github.com/muralisoftware/secretbox",
+      "Contact: muralip.software.engineer@gmail.com",
   },
 ];
